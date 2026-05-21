@@ -1,25 +1,12 @@
 {
   "name": "hono-openapi",
-  "version": "1.0.0",
-  "description": "",
-  "type": "module",
+  "private": true,
   "scripts": {
-    "generate": "openapi-typescript openapi.yaml -o src/generated/api.ts",
-    "dev": "tsx src/index.ts",
-    "build": "tsc"
+    "dev": "pnpm --filter @repo/api dev",
+    "build": "pnpm -r build",
+    "generate": "pnpm --filter @repo/api generate",
+    "db:migrate": "pnpm --filter @repo/db migrate",
+    "db:studio": "pnpm --filter @repo/db studio"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "@hono/node-server": "^2.0.3",
-    "@scalar/hono-api-reference": "^0.10.16",
-    "hono": "^4.12.21"
-  },
-  "devDependencies": {
-    "@types/node": "^25.9.1",
-    "openapi-typescript": "^7.13.0",
-    "tsx": "^4.22.3",
-    "typescript": "^5.9.3"
-  }
+  "packageManager": "pnpm@11.2.1+sha512.4c4c142b276348da01d39907cce2f40bf61281212a0e43295ee988055d50cce728ab7e9c181e252e4bce3a4f19ba1cff1a75b1e2e0fd6b17ba0be598a5e45446"
 }
