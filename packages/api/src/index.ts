@@ -1,5 +1,6 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { Scalar } from "@scalar/hono-api-reference";
+import { pinoLogger } from "hono-pino";
 import { env } from "./env";
 import { createContainer, type AppEnv } from "./container/index";
 import { registerUsersRoutes } from "./routes/users";
@@ -7,6 +8,8 @@ import { registerUsersRoutes } from "./routes/users";
 const container = createContainer(env.DATABASE_URL);
 
 const app = new OpenAPIHono<AppEnv>();
+
+app.use("*", pinoLogger({ pino: container.logger }));
 
 app.use("*", (c, next) => {
   c.set("db", container.db);
