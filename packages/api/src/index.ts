@@ -8,9 +8,9 @@ const container = createContainer(env.DATABASE_URL);
 
 const app = new OpenAPIHono<AppEnv>();
 
-// Inject container into every request via context variables
 app.use("*", (c, next) => {
   c.set("db", container.db);
+  c.set("logger", container.logger);
   c.set("usersRepository", container.usersRepository);
   return next();
 });

@@ -1,10 +1,18 @@
-import { createDb, UsersRepository } from '@repo/db';
+import { createDb, UsersRepository } from "@repo/db";
+import { createLogger } from "../logger";
 
 export function createContainer(databaseUrl: string) {
+  const logger = createLogger();
   const db = createDb(databaseUrl);
+  const usersRepository = new UsersRepository(
+    db,
+    logger.child({ module: "UsersRepository" }),
+  );
+
   return {
     db,
-    usersRepository: new UsersRepository(db),
+    logger,
+    usersRepository,
   };
 }
 
