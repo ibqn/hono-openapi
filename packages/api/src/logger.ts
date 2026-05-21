@@ -1,4 +1,4 @@
-import pino from "pino";
+import pino from "pino"
 
 export function createLogger() {
   return pino({
@@ -10,7 +10,7 @@ export function createLogger() {
         ignore: "pid,hostname",
       },
     },
-  });
+  })
 }
 
-export type Logger = ReturnType<typeof createLogger>;
+export type Logger = ReturnType<typeof createLogger>

@@ -1,0 +1,67 @@
+### Variables
+@baseUrl = http://localhost:3000
+@contentType = application/json
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Get API Documentation
+GET {{baseUrl}}/docs
+
+### Get OpenAPI Spec
+GET {{baseUrl}}/openapi.json
+
+###
+### User Management API
+###
+
+### List all users
+GET {{baseUrl}}/api/users
+
+### Create a new user
+POST {{baseUrl}}/api/users
+Content-Type: {{contentType}}
+
+{
+  "name": "John Doe",
+  "email": "john@example.com"
+}
+
+### Create another user
+POST {{baseUrl}}/api/users
+Content-Type: {{contentType}}
+
+{
+  "name": "Jane Smith",
+  "email": "jane@example.com"
+}
+
+### Get user by ID (replace {userId} with actual ID from create response)
+# @name getUser
+GET {{baseUrl}}/api/users/{userId}
+
+### Delete user by ID (replace {userId} with actual ID)
+DELETE {{baseUrl}}/api/users/{userId}
+
+### Test 404 - Get non-existent user
+GET {{baseUrl}}/api/users/non-existent-id
+
+### Test 404 - Delete non-existent user
+DELETE {{baseUrl}}/api/users/non-existent-id
+
+### Test 400 - Create user with invalid email
+POST {{baseUrl}}/api/users
+Content-Type: {{contentType}}
+
+{
+  "name": "Invalid User",
+  "email": "not-an-email"
+}
+
+### Test 400 - Create user without required fields
+POST {{baseUrl}}/api/users
+Content-Type: {{contentType}}
+
+{
+  "name": "No Email User"
+}

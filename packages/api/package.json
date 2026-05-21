@@ -11,6 +11,7 @@
     "@hono/zod-openapi": "^1.4.0",
     "@repo/db": "workspace:*",
     "@scalar/hono-api-reference": "^0.10.16",
+    "drizzle-orm": "^0.45.2",
     "hono-pino": "^0.10.3",
     "pino": "^10.3.1",
     "pino-pretty": "^13.1.3",

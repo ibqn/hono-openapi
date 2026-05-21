@@ -131,7 +131,7 @@ export interface operations {
                     "application/json": components["schemas"]["User"];
                 };
             };
-            /** @description Invalid input */
+            /** @description Invalid input or email already exists */
             400: {
                 headers: {
                     [name: string]: unknown;

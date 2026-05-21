@@ -1,8 +1,8 @@
-import { createDb } from "./client";
-import { env } from "./env";
-import { users } from "./schema";
+import { createDb } from "./client"
+import { env } from "./env"
+import { users } from "./schema"
 
-const db = createDb(env.DATABASE_URL);
+const db = createDb(env.DATABASE_URL)
 
 await db
   .insert(users)
@@ -10,6 +10,6 @@ await db
     { name: "Alice Johnson", email: "alice@example.com" },
     { name: "Bob Smith", email: "bob@example.com" },
   ])
-  .onConflictDoNothing();
+  .onConflictDoNothing()
 
-console.log("Seeded users table");
+console.log("Seeded users table")

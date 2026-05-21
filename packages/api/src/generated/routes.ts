@@ -56,7 +56,18 @@ export const postApiUsersRoute = createRoute({
   },
   responses: {
     201: { description: 'User created', content: { 'application/json': { schema: UserSchema } } },
-    400: { description: 'Invalid input', content: { 'application/json': { schema: ErrorSchema } } },
+    400: {
+      description: 'Invalid input or email already exists',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            duplicate_email: { value: { error: 'Email already exists', code: 'DUPLICATE_EMAIL' } },
+            invalid_input: { value: { error: 'Invalid input', code: 'VALIDATION_ERROR' } },
+          },
+        },
+      },
+    },
   },
 })
 
