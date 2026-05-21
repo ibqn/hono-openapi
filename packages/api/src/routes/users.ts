@@ -8,21 +8,21 @@ import {
 } from '../generated/routes';
 
 export function registerUsersRoutes(app: OpenAPIHono<AppEnv>) {
-  app.openapi(getApiUsersRoute, (c) => {
+  app.openapi(getApiUsersRoute, async (c) => {
     const repo = c.get('usersRepository');
-    const users = repo.findAll();
+    const users = await repo.findAll();
     return c.json({ users, total: users.length });
   });
 
-  app.openapi(postApiUsersRoute, (c) => {
+  app.openapi(postApiUsersRoute, async (c) => {
     const repo = c.get('usersRepository');
-    const user = repo.create(c.req.valid('json'));
+    const user = await repo.create(c.req.valid('json'));
     return c.json(user, 201);
   });
 
-  app.openapi(getApiUsersIdRoute, (c) => {
+  app.openapi(getApiUsersIdRoute, async (c) => {
     const repo = c.get('usersRepository');
-    const user = repo.findById(c.req.valid('param').id);
+    const user = await repo.findById(c.req.valid('param').id);
 
     if (!user) {
       return c.json({ error: 'User not found', code: 'NOT_FOUND' }, 404);
@@ -31,9 +31,9 @@ export function registerUsersRoutes(app: OpenAPIHono<AppEnv>) {
     return c.json(user, 200);
   });
 
-  app.openapi(deleteApiUsersIdRoute, (c) => {
+  app.openapi(deleteApiUsersIdRoute, async (c) => {
     const repo = c.get('usersRepository');
-    const deleted = repo.delete(c.req.valid('param').id);
+    const deleted = await repo.delete(c.req.valid('param').id);
 
     if (!deleted) {
       return c.json({ error: 'User not found', code: 'NOT_FOUND' }, 404);

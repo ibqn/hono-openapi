@@ -1,25 +1,23 @@
-import { eq } from 'drizzle-orm';
-import { randomUUID } from 'node:crypto';
-import type { Db } from './client';
-import { users, type NewUser, type User } from './schema';
+import { eq } from "drizzle-orm";
+import type { Db } from "./client";
+import { users, type NewUser, type User } from "./schema";
 
 export class UsersRepository {
   constructor(private readonly db: Db) {}
 
-  findAll(): User[] {
+  async findAll(): Promise<User[]> {
     return this.db.select().from(users).all();
   }
 
-  findById(id: string): User | undefined {
+  async findById(id: string): Promise<User | undefined> {
     return this.db.select().from(users).where(eq(users.id, id)).get();
   }
 
-  create(input: Omit<NewUser, 'id' | 'createdAt'>): User {
-    const id = randomUUID();
-    return this.db.insert(users).values({ id, ...input }).returning().get();
+  async create(input: Omit<NewUser, "id" | "createdAt">): Promise<User> {
+    return this.db.insert(users).values(input).returning().get();
   }
 
-  delete(id: string): User | undefined {
+  async delete(id: string): Promise<User | undefined> {
     return this.db.delete(users).where(eq(users.id, id)).returning().get();
   }
 }
